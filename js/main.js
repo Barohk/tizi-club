@@ -15,6 +15,20 @@ const PLANNING = {
   Dimanche: [["10:00", "Yoga", "Inès"]],
 };
 
+/* LANGUE : choisie dans l'adresse (?lang=ar), sinon celle déjà choisie, sinon français */
+const LANGUES = ["fr", "en", "ar"];
+function lireChoix() {
+  try { return localStorage.getItem("langue"); } catch { return null; } // stockage parfois bloqué
+}
+const demandee = new URLSearchParams(location.search).get("lang") || lireChoix();
+let langue = LANGUES.includes(demandee) ? demandee : "fr";
+
+// Traduit un texte français dans la langue active (le français reste si la clé manque)
+function t(texte) {
+  if (langue === "fr") return texte;
+  return TRADUCTIONS[texte]?.[langue === "en" ? 0 : 1] ?? texte;
+}
+
 /* 2. MENU MOBILE */
 const boutonMenu = document.querySelector(".menu-bouton");
 const menu = document.querySelector("#menu");
@@ -41,15 +55,17 @@ function afficherJour(jour) {
   for (const bouton of zoneJours.children) {
     bouton.setAttribute("aria-pressed", String(bouton.dataset.jour === jour));
   }
-  document.querySelector(".jour-choisi").textContent = jour;
+  jourActif = jour;
+  document.querySelector(".jour-choisi").textContent = t(jour);
   const lignes = PLANNING[jour].map(([heure, cours, coach]) => {
     const ligne = document.createElement("li");
-    ligne.append(creer("time", heure), creer("strong", cours), creer("span", `avec ${coach}`));
+    ligne.append(creer("time", heure), creer("strong", t(cours)), creer("span", `${t("avec")} ${t(coach)}`));
     return ligne;
   });
   listeCours.replaceChildren(...lignes);
 }
 
+let jourActif;
 const jours = Object.keys(PLANNING);
 for (const jour of jours) {
   const bouton = creer("button", jour.slice(0, 3)); // "Lundi" devient "Lun"
@@ -66,8 +82,11 @@ afficherJour(jours[(new Date().getDay() + 6) % 7]);
 document.querySelector("#formulaire-essai").addEventListener("submit", (e) => {
   e.preventDefault(); // empêche le rechargement de la page
   const reponses = new FormData(e.target);
-  const message = `Bonjour, je m'appelle ${reponses.get("prenom").trim()}. `
-    + `Je voudrais une séance d'essai (${reponses.get("activite")}), de préférence ${reponses.get("moment").toLowerCase()}.`;
+  // reponses contient le texte affiché des listes, donc déjà traduit
+  const message = t("Bonjour, je m'appelle {prenom}. Je voudrais une séance d'essai ({activite}), de préférence : {moment}.")
+    .replace("{prenom}", () => reponses.get("prenom").trim())
+    .replace("{activite}", reponses.get("activite"))
+    .replace("{moment}", reponses.get("moment"));
   window.location.href = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(message)}`;
 });
 
@@ -87,7 +106,7 @@ if (!calme && !navigator.connection?.saveData) {
 }
 boutonPause.addEventListener("click", () => {
   if (video.paused) video.play(); else video.pause();
-  boutonPause.textContent = video.paused ? "Relancer" : "Mettre en pause";
+  boutonPause.textContent = t(video.paused ? "Relancer" : "Mettre en pause");
 });
 
 /* 6. BANDE DÉFILANTE : une copie de la liste évite le trou en fin de boucle */
@@ -117,3 +136,49 @@ for (const element of document.querySelectorAll(".section h2, .intro, .chiffres 
   element.classList.add("apparait");
   observateur.observe(element);
 }
+
+/* 9. TRADUCTION : on mémorise une fois les textes français, puis on les remplace */
+const normaliser = (texte) => texte.replace(/\s+/g, " ").trim();
+const aTraduire = []; // liste de fonctions, une par texte ou attribut
+
+const parcours = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
+while (parcours.nextNode()) {
+  const noeud = parcours.currentNode;
+  const cle = normaliser(noeud.textContent);
+  // Le planning se traduit dans afficherJour() ; le bouton pause change de texte
+  if (!TRADUCTIONS[cle] || noeud.parentElement.closest("script, .jours, .jour-choisi, .cours, .pause")) continue;
+  const [avant, apres] = [noeud.textContent.match(/^\s*/)[0], noeud.textContent.match(/\s*$/)[0]];
+  aTraduire.push(() => { noeud.textContent = avant + t(cle) + apres; });
+}
+for (const attribut of ["alt", "aria-label", "content"]) {
+  for (const element of document.querySelectorAll(`[${attribut}]`)) {
+    const cle = element.getAttribute(attribut);
+    if (TRADUCTIONS[cle]) aTraduire.push(() => element.setAttribute(attribut, t(cle)));
+  }
+}
+
+function changerLangue(choix) {
+  langue = choix;
+  document.documentElement.lang = choix;
+  document.documentElement.dir = choix === "ar" ? "rtl" : "ltr"; // l'arabe se lit de droite à gauche
+  for (const traduire of aTraduire) traduire();
+  for (const bouton of zoneJours.children) {
+    const jour = bouton.dataset.jour;
+    // Abréviation en français et anglais ; en arabe, le nom sans l'article "ال"
+    bouton.textContent = choix === "ar" ? t(jour).slice(2) : t(jour).slice(0, 3);
+    bouton.setAttribute("aria-label", t(jour));
+  }
+  afficherJour(jourActif);
+  boutonPause.textContent = t(video.paused && !boutonPause.hidden ? "Relancer" : "Mettre en pause");
+  for (const bouton of document.querySelectorAll("[data-langue]")) {
+    bouton.setAttribute("aria-pressed", String(bouton.dataset.langue === choix));
+  }
+}
+
+for (const bouton of document.querySelectorAll("[data-langue]")) {
+  bouton.addEventListener("click", () => {
+    changerLangue(bouton.dataset.langue);
+    try { localStorage.setItem("langue", langue); } catch { /* le choix ne sera pas gardé */ }
+  });
+}
+changerLangue(langue);

@@ -11,8 +11,8 @@
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Cairo:wght@400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=4">
   <!-- Signale au CSS que JavaScript fonctionne (sans lui, tout reste visible) -->
   <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -23,6 +23,11 @@
   <!-- EN-TÊTE : logo, menu, bouton -->
   <header class="entete">
     <a class="logo" href="#contenu"><img src="img/logo.svg" alt="" width="32" height="32">Tizi Club</a>
+    <div class="langues" role="group" aria-label="Langue / Language / اللغة">
+      <button type="button" data-langue="fr" lang="fr" aria-label="Français">FR</button>
+      <button type="button" data-langue="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-langue="ar" lang="ar" aria-label="العربية">ع</button>
+    </div>
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" class="menu" aria-label="Menu principal">
       <a href="#espaces">Espaces</a>
@@ -173,6 +178,7 @@
   <footer class="pied">
     <p>Tizi Club est une salle fictive, créée pour présenter un exemple de site web. Images : Mixkit.</p>
   </footer>
-  <script src="js/main.js?v=3"></script>
+  <script src="js/i18n.js?v=4"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 </html>

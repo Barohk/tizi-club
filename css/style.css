@@ -28,8 +28,8 @@ p { margin: 0; max-width: 58ch; }
 a { color: inherit; }
 ul { margin: 0; padding: 0; list-style: none; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.evitement { position: absolute; left: -999px; }
-.evitement:focus { left: 1rem; top: 1rem; z-index: 20; padding: .75rem; background: var(--fond); }
+.evitement { position: absolute; inset-inline-start: 1rem; top: -999px; }
+.evitement:focus { top: 1rem; z-index: 20; padding: .75rem; background: var(--fond); }
 
 /* 3. BOUTONS ET LIENS */
 .bouton {
@@ -66,7 +66,7 @@ video.fond.prete { opacity: 1; }
 .accueil-texte h1 { max-width: none; font-size: clamp(3.4rem, 15.5vw, 12rem); }
 .accueil-texte p { max-width: 42ch; font-size: 1.15rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-.pause { position: absolute; z-index: 2; right: var(--marge); bottom: 1rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--texte); font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
+.pause { position: absolute; z-index: 2; inset-inline-end: var(--marge); bottom: 1rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--texte); font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
 
 /* Bande défilante */
 .bande { display: flex; overflow: hidden; background: var(--accent); color: var(--sur-accent); }
@@ -135,6 +135,20 @@ form .bouton { margin-top: 1.2rem; }
 .acces { display: grid; gap: 1rem; }
 address { font-style: normal; }
 .pied { padding: 2rem var(--marge); border-top: 1px solid var(--trait); color: var(--texte-doux); }
+
+/* Choix de la langue */
+.langues { display: flex; gap: .25rem; margin-inline: auto .75rem; }
+.langues button { min-width: 2.5rem; min-height: 2.75rem; padding: 0 .4rem; border: 1px solid var(--trait); border-radius: .4rem; background: none; color: inherit; font: inherit; font-size: .9rem; cursor: pointer; }
+.langues button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--sur-accent); font-weight: 600; }
+
+/* Arabe : police adaptée, sans resserrement des lettres, lignes plus hautes */
+[dir="rtl"] body { font-family: "Cairo", system-ui, sans-serif; }
+[dir="rtl"] :is(h1, h2, h3, .bande li, .prix, .chiffres dd) { letter-spacing: 0; font-stretch: 100%; }
+[dir="rtl"] :is(h1, h2) { line-height: 1.3; }
+[dir="rtl"] .jours button { font-size: .8rem; }
+[dir="rtl"] .bande { direction: ltr; } /* garde l'animation sans trou */
+[dir="rtl"] .fleches button { transform: scaleX(-1); }
+[dir="rtl"] select { padding-right: .9rem; padding-left: 2.75rem; background-position: left 1rem center; }
 
 /* 7. GRANDS ÉCRANS */
 @media (min-width: 800px) {
