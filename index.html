@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tizi Club, salle de sport à Casablanca (démo)</title>
+  <meta name="description" content="Site de démonstration d'une salle de sport fictive : espaces, planning, coachs, tarifs et séance d'essai sur WhatsApp.">
+  <!-- Démo : on demande aux moteurs de recherche de ne pas l'afficher -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#12211d">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <!-- Signale au CSS que JavaScript fonctionne (sans lui, tout reste visible) -->
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <p class="bandeau">Site de démonstration. Ce club est fictif.</p>
+
+  <!-- EN-TÊTE : logo, menu, bouton -->
+  <header class="entete">
+    <a class="logo" href="#contenu"><img src="img/logo.svg" alt="" width="32" height="32">Tizi Club</a>
+    <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Menu principal">
+      <a href="#espaces">Espaces</a>
+      <a href="#planning">Planning</a>
+      <a href="#coachs">Coachs</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#acces">Accès</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <!-- ACCUEIL : la photo s'affiche tout de suite, la vidéo la recouvre dès qu'elle est prête -->
+    <section class="accueil">
+      <picture>
+        <source media="(min-width: 800px)" srcset="img/accueil.webp">
+        <img class="fond" src="img/accueil-mobile.webp" alt="" fetchpriority="high">
+      </picture>
+      <video class="fond" muted loop playsinline preload="none" aria-hidden="true"
+             data-mobile="video/accueil-mobile.mp4?v=3" data-large="video/accueil.mp4"></video>
+      <div class="accueil-texte">
+        <h1>Le sommet commence ici</h1>
+        <p>Force, boxe, pilates et yoga au cœur de Casablanca. Un club de 400 membres, où chaque coach connaît votre prénom.</p>
+        <div class="actions">
+          <a class="bouton" href="#essai">Réserver une séance d'essai</a>
+          <a class="lien" href="#planning">Voir le planning</a>
+        </div>
+      </div>
+      <button class="pause" type="button" hidden>Mettre en pause</button>
+    </section>
+
+    <!-- BANDE DÉFILANTE : la liste est doublée par js/main.js pour boucler sans coupure -->
+    <div class="bande">
+      <ul><li>Force</li><li>Boxe</li><li>Cardio</li><li>Pilates</li><li>Yoga</li><li>Mobilité</li></ul>
+    </div>
+
+    <!-- CHIFFRES -->
+    <section class="section chiffres" aria-label="Le club en chiffres">
+      <p class="intro">En amazigh, tizi désigne le col : le passage vers l'autre versant. C'est l'idée du club. On y vient pour franchir quelque chose.</p>
+      <dl>
+        <div><dt>membres, pas un de plus</dt><dd>400</dd></div>
+        <div><dt>espaces dans un seul abonnement</dt><dd>5</dd></div>
+        <div><dt>personnes maximum par cours</dt><dd>12</dd></div>
+        <div><dt>jours d'ouverture par semaine</dt><dd>7</dd></div>
+      </dl>
+    </section>
+
+    <!-- ESPACES : galerie à faire glisser -->
+    <section id="espaces" class="section galerie">
+      <div class="titre-ligne">
+        <h2>Cinq espaces, un seul abonnement</h2>
+        <div class="fleches">
+          <button type="button" data-sens="-1" aria-label="Espace précédent">←</button>
+          <button type="button" data-sens="1" aria-label="Espace suivant">→</button>
+        </div>
+      </div>
+      <ul class="piste" tabindex="0" aria-label="Les espaces du club">
+        <li><img src="img/force.webp" width="800" height="1000" loading="lazy" alt="Femme soulevant une barre devant un mur d'haltères"><h3>Force</h3><p>Charges libres, racks et plateformes, sans attendre son tour.</p></li>
+        <li><img src="img/boxe.webp" width="800" height="1000" loading="lazy" alt="Boxeur en garde à côté d'un sac de frappe"><h3>Boxe</h3><p>Sacs, pattes d'ours et technique, dès le premier cours.</p></li>
+        <li><img src="img/pilates.webp" width="800" height="1000" loading="lazy" alt="Cours de pilates sur machines"><h3>Pilates</h3><p>Des machines reformer et des petits groupes, pour le dos et la posture.</p></li>
+        <li><img src="img/cardio.webp" width="800" height="1000" loading="lazy" alt="Deux personnes courant sur des tapis"><h3>Cardio</h3><p>Tapis, vélos et rameurs, face à la lumière du jour.</p></li>
+        <li><img src="img/yoga.webp" width="800" height="1000" loading="lazy" alt="Cours de yoga dans une salle ouverte sur un jardin"><h3>Yoga</h3><p>Une salle calme, ouverte sur le jardin.</p></li>
+      </ul>
+    </section>
+
+    <!-- PLANNING : les cours sont écrits dans js/main.js -->
+    <section id="planning" class="section">
+      <h2>Le planning de la semaine</h2>
+      <div class="jours" role="group" aria-label="Choisir un jour"></div>
+      <div aria-live="polite">
+        <h3 class="jour-choisi"></h3>
+        <ul class="cours"></ul>
+      </div>
+      <noscript><p>Activez JavaScript pour afficher le planning.</p></noscript>
+    </section>
+
+    <!-- COACHS -->
+    <section id="coachs" class="section coachs">
+      <h2>Ils vous accompagnent</h2>
+      <ul class="equipe">
+        <li><img src="img/coach-salma.webp" width="800" height="1000" loading="lazy" alt="Salma soulevant une barre"><h3>Salma</h3><p>Force. Elle construit votre programme et le revoit chaque mois.</p></li>
+        <li><img src="img/coach-youssef.webp" width="800" height="1000" loading="lazy" alt="Youssef tenant une patte d'ours"><h3>Youssef</h3><p>Boxe et cardio. Technique, exigeant, accessible aux débutants.</p></li>
+        <li><img src="img/coach-ines.webp" width="800" height="1000" loading="lazy" alt="Inès pendant un cours de pilates"><h3>Inès</h3><p>Pilates, yoga et mobilité. Idéal après une longue pause.</p></li>
+      </ul>
+    </section>
+
+    <!-- TARIFS -->
+    <section id="tarifs" class="section">
+      <h2>Des tarifs affichés, sans surprise</h2>
+      <div class="tarifs">
+        <article class="tarif">
+          <h3>Mensuel</h3>
+          <p class="prix">900 DH <span>par mois</span></p>
+          <ul><li>Accès aux cinq espaces</li><li>Cours collectifs inclus</li><li>Sans engagement</li></ul>
+        </article>
+        <article class="tarif tarif-choix">
+          <h3>Annuel</h3>
+          <p class="prix">750 DH <span>par mois</span></p>
+          <ul><li>Accès aux cinq espaces</li><li>Cours collectifs inclus</li><li>Un bilan avec un coach chaque trimestre</li><li>Engagement de 12 mois, soit 9&nbsp;000&nbsp;DH</li></ul>
+        </article>
+        <article class="tarif">
+          <h3>Coaching</h3>
+          <p class="prix">350 DH <span>par séance</span></p>
+          <ul><li>Une heure en individuel</li><li>Programme personnalisé</li><li>Réservé aux membres</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- AVIS : exemples, à remplacer par les vrais avis Google du client -->
+    <section class="section avis">
+      <h2>Ce qu'en disent les membres</h2>
+      <p class="note">Exemples d'avis, rédigés pour la démonstration.</p>
+      <div class="avis-liste">
+        <blockquote>Je n'avais jamais tenu trois mois dans une salle. Ici, on remarque quand je manque une séance.</blockquote>
+        <blockquote>Le pilates à 7 h avant le bureau a changé mes semaines, et mon dos.</blockquote>
+        <blockquote>On vous apprend à boxer, pas seulement à taper dans un sac.</blockquote>
+      </div>
+    </section>
+
+    <!-- SÉANCE D'ESSAI : le formulaire prépare un message WhatsApp -->
+    <section id="essai" class="section essai">
+      <div>
+        <h2>Venez essayer, c'est offert</h2>
+        <p>Dites-nous ce qui vous intéresse. WhatsApp s'ouvre avec votre message déjà écrit : il ne reste qu'à l'envoyer.</p>
+      </div>
+      <form id="formulaire-essai">
+        <label for="prenom">Votre prénom</label>
+        <input id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="40" required>
+        <label for="activite">Activité</label>
+        <select id="activite" name="activite">
+          <option>Musculation</option><option>Boxe</option><option>Yoga</option><option>Pilates</option>
+        </select>
+        <label for="moment">Moment préféré</label>
+        <select id="moment" name="moment">
+          <option>Le matin</option><option>À midi</option><option>Le soir</option><option>Le week-end</option>
+        </select>
+        <button class="bouton" type="submit">Continuer sur WhatsApp</button>
+      </form>
+    </section>
+
+    <!-- ACCÈS -->
+    <section id="acces" class="section acces">
+      <h2>Nous trouver</h2>
+      <address>Adresse fictive<br>Quartier Gauthier, Casablanca</address>
+      <p>Lundi au vendredi : 6 h à 23 h<br>Samedi et dimanche : 8 h à 20 h</p>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>Tizi Club est une salle fictive, créée pour présenter un exemple de site web. Images : Mixkit.</p>
+  </footer>
+  <script src="js/main.js?v=3"></script>
+</body>
+</html>

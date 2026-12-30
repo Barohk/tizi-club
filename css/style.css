@@ -1,0 +1,158 @@
+/* 1. RÉGLAGES : change une couleur ici, elle change sur tout le site */
+:root {
+  --fond: #0d1715;
+  --panneau: #15231f;
+  --trait: #30463f;
+  --texte: #f1e9da;
+  --texte-doux: #b9c4b9;
+  --accent: #f3a55f;
+  --sur-accent: #20160c;
+  --marge: clamp(1.25rem, 5vw, 5rem);
+}
+
+/* 2. BASE */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 2.5rem; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 400 1.0625rem/1.6 "Bricolage Grotesque", system-ui, sans-serif;
+}
+h1, h2, h3 { margin: 0; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(4.25rem, 15vw, 12rem); font-weight: 800; font-stretch: 75%; letter-spacing: -.015em; line-height: .88; }
+h2 { max-width: 14ch; font-size: clamp(2.75rem, 8vw, 6rem); font-weight: 800; font-stretch: 75%; letter-spacing: -.01em; line-height: .94; }
+h3 { font-size: 1.75rem; font-weight: 700; font-stretch: 85%; }
+img { display: block; max-width: 100%; height: auto; }
+p { margin: 0; max-width: 58ch; }
+a { color: inherit; }
+ul { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.evitement { position: absolute; left: -999px; }
+.evitement:focus { left: 1rem; top: 1rem; z-index: 20; padding: .75rem; background: var(--fond); }
+
+/* 3. BOUTONS ET LIENS */
+.bouton {
+  display: inline-block; min-height: 3rem; padding: .7rem 1.4rem;
+  border: 0; border-radius: .4rem;
+  background: var(--accent); color: var(--sur-accent);
+  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.bouton:hover { background: #ffbd80; }
+.lien { padding: .7rem 0; text-underline-offset: .3em; }
+
+/* 4. EN-TÊTE (mobile d'abord : le menu est replié) */
+.bandeau { max-width: none; padding: .4rem var(--marge); background: var(--texte); color: var(--fond); font-size: .875rem; }
+.entete {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  padding: .6rem var(--marge); background: var(--fond);
+}
+.logo { display: flex; align-items: center; gap: .6rem; font-size: 1.2rem; font-weight: 700; text-decoration: none; }
+.menu-bouton { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--trait); border-radius: .4rem; background: none; color: inherit; font: inherit; }
+.menu { display: none; width: 100%; padding: .5rem 0; }
+.menu.ouvert { display: block; }
+.menu a { display: block; padding: .7rem 0; text-decoration: none; }
+.menu a:hover { color: var(--accent); }
+
+/* 5. ACCUEIL : vidéo plein écran */
+.accueil { position: relative; display: grid; align-items: end; min-height: calc(100svh - 6rem); overflow: hidden; }
+.fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%; }
+video.fond { opacity: 0; transition: opacity .8s; }
+video.fond.prete { opacity: 1; }
+/* Voile sombre : garde le texte lisible sur les images claires */
+.accueil::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--fond) 4%, rgb(13 23 21 / .72) 45%, rgb(13 23 21 / .15) 85%); }
+.accueil-texte { position: relative; z-index: 1; display: grid; gap: 1.1rem; padding: 6rem var(--marge) 1rem; }
+.accueil-texte h1 { max-width: none; font-size: clamp(3.4rem, 15.5vw, 12rem); }
+.accueil-texte p { max-width: 42ch; font-size: 1.15rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.pause { position: absolute; z-index: 2; right: var(--marge); bottom: 1rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--texte); font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
+
+/* Bande défilante */
+.bande { display: flex; overflow: hidden; background: var(--accent); color: var(--sur-accent); }
+.bande ul { display: flex; flex: none; min-width: 100%; justify-content: space-around; animation: defiler 24s linear infinite; }
+.bande li { padding: .7rem 1.5rem; font-size: 1.6rem; font-weight: 800; font-stretch: 75%; white-space: nowrap; }
+@keyframes defiler { to { transform: translateX(-100%); } }
+
+/* Apparition au défilement (classe "visible" ajoutée par js/main.js) */
+.js .apparait { opacity: 0; transform: translateY(2rem); transition: opacity .7s, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.js .apparait.visible { opacity: 1; transform: none; }
+
+/* 6. SECTIONS */
+.section { padding: clamp(3.5rem, 9vw, 7rem) var(--marge); }
+.section > h2 { margin-bottom: 2rem; }
+
+.intro { max-width: 30ch; font-size: clamp(1.5rem, 3.5vw, 2.5rem); font-weight: 600; line-height: 1.25; }
+.chiffres dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; margin: 3.5rem 0 0; }
+.chiffres div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.chiffres dd { margin: 0; color: var(--accent); font-size: clamp(4rem, 11vw, 8.5rem); font-weight: 800; font-stretch: 75%; line-height: .9; }
+.chiffres dt { max-width: 18ch; margin-top: .5rem; line-height: 1.35; }
+
+/* Galerie : "scroll-snap" aligne chaque photo quand on la fait glisser */
+.titre-ligne { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: 2rem; }
+.fleches { display: flex; gap: .5rem; }
+.fleches button { width: 3rem; height: 3rem; border: 1px solid var(--texte); border-radius: .4rem; background: none; color: inherit; font: inherit; cursor: pointer; }
+.fleches button:hover { background: var(--texte); color: var(--fond); }
+.piste { display: flex; gap: 1rem; margin: 0 calc(var(--marge) * -1); padding: 0 var(--marge) 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--marge); scrollbar-width: none; }
+.piste li { flex: 0 0 min(78vw, 25rem); scroll-snap-align: start; }
+.piste img, .equipe img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .6rem; }
+.piste h3, .equipe h3 { margin: 1rem 0 .25rem; }
+.piste p, .equipe p { max-width: 34ch; color: var(--texte-doux); }
+
+.jours { display: grid; grid-template-columns: repeat(7, 1fr); gap: .3rem; max-width: 40rem; }
+.jour-choisi { margin: 1.75rem 0 1rem; }
+.jours button { min-height: 3rem; padding: 0; border: 1px solid var(--trait); border-radius: .4rem; background: none; color: inherit; font: inherit; cursor: pointer; }
+.jours button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--sur-accent); font-weight: 600; }
+.cours li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0 1rem; padding: 1rem 0; border-top: 1px solid var(--trait); }
+.cours time { font-variant-numeric: tabular-nums; }
+.cours strong { font-weight: 600; font-size: 1.15rem; }
+.cours span { grid-column: 2; color: var(--texte-doux); }
+
+.coachs { background: var(--panneau); }
+.equipe { display: grid; gap: 2.5rem; }
+
+.avis h2 { margin-bottom: .75rem; }
+.note { color: var(--texte-doux); }
+.avis-liste { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
+blockquote { margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.3; }
+
+.tarifs { display: grid; gap: 1rem; }
+.tarif { padding: 1.75rem 1.5rem; border: 1px solid var(--trait); border-radius: .6rem; }
+.tarif-choix { border-color: var(--texte); background: var(--texte); color: var(--fond); }
+.prix { margin: .75rem 0 1.25rem; font-size: 3.25rem; font-weight: 800; font-stretch: 75%; line-height: 1; }
+.prix span { font-size: 1rem; font-weight: 400; font-stretch: 100%; }
+.tarif li { padding: .35rem 0; }
+
+.essai { display: grid; gap: 2rem; background: var(--panneau); }
+.essai p { margin-top: 1rem; }
+form { display: grid; gap: .4rem; }
+label { margin-top: .6rem; }
+input, select { width: 100%; min-height: 3rem; padding: 0 .9rem; border: 1px solid #7d978d; border-radius: .4rem; background: var(--fond); color: inherit; font: inherit; }
+/* Flèche dessinée par nous : celle du navigateur colle au bord */
+select { appearance: none; padding-right: 2.75rem; background: var(--fond) url("../img/fleche.svg") no-repeat right 1rem center / .8rem; }
+form .bouton { margin-top: 1.2rem; }
+
+.acces { display: grid; gap: 1rem; }
+address { font-style: normal; }
+.pied { padding: 2rem var(--marge); border-top: 1px solid var(--trait); color: var(--texte-doux); }
+
+/* 7. GRANDS ÉCRANS */
+@media (min-width: 800px) {
+  .accueil-texte { padding-bottom: 4rem; }
+  .accueil-texte h1 { max-width: 8ch; }
+  .fond { object-position: 50% 30%; }
+  .menu-bouton { display: none; }
+  .menu { display: flex; gap: 1.75rem; width: auto; }
+  .chiffres dl { grid-template-columns: repeat(4, 1fr); }
+  .equipe, .avis-liste, .tarifs { grid-template-columns: repeat(3, 1fr); }
+  .essai { grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .cours li { grid-template-columns: 6rem 1fr 1fr; }
+  .cours span { grid-column: auto; }
+}
+
+/* 8. Respecte les personnes qui désactivent les animations */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bande ul { animation: none; }
+  .js .apparait { opacity: 1; transform: none; transition: none; }
+}
